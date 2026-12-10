@@ -10,9 +10,9 @@ use Slim\Exception\HttpInternalServerErrorException;
 
 final class LogoutAction extends AuthAction
 {
-    public const MESSAGE_SUCCESS =
+    public const string MESSAGE_SUCCESS =
         'You have been logged out.';
-    public const MESSAGE_FAILURE =
+    public const string MESSAGE_FAILURE =
         'Could not logout from all sessions, please close your browser.';
 
     /** @throws HttpInternalServerErrorException */

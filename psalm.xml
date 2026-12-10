@@ -17,6 +17,11 @@
     strictBinaryOperands="true"
 >
     <issueHandlers>
+        <DeprecatedMethod>
+            <errorLevel type="suppress">
+                <referencedMethod name="Slim\Interfaces\RouteInterface::setArgument" />
+            </errorLevel>
+        </DeprecatedMethod>
         <MissingThrowsDocblock>
             <errorLevel type="suppress">
                 <directory name="src/Lits/Test" />

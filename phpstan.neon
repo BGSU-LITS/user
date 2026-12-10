@@ -1,10 +1,11 @@
 parameters:
   ignoreErrors:
     - '# value type specified in iterable type GetOpt\\GetOpt\.#'
+    - '# deprecated method setArgument\(\) of interface Slim\\Interfaces\\RouteInterface#'
   level: 8
   paths:
     - %currentWorkingDirectory%/src/
   reportUnmatchedIgnoredErrors: false
   scanDirectories:
     - %currentWorkingDirectory%/../simplesamlphp/src/
-
+  treatPhpDocTypesAsCertain: false

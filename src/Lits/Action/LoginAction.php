@@ -8,6 +8,8 @@ use Jasny\Auth\LoginException;
 use Lits\Config\TemplateConfig;
 use Lits\Config\UserConfig;
 use Lits\Data\UserData;
+use Lits\Exception\InvalidConfigException;
+use Lits\Exception\InvalidDataException;
 use SimpleSAML\Auth\Simple;
 use SimpleSAML\Auth\State as SimpleState;
 use SimpleSAML\Error\NoState as SimpleStateException;
@@ -136,20 +138,20 @@ final class LoginAction extends AuthDatabaseAction
             return;
         }
 
-        $this->sspLogin(
-            $ssp,
-            $this->settings['user']->ssp_attribute,
-            $this->settings['user']->ssp_format,
-        );
-
-        $state = $this->request->getQueryParam('state', '');
-        \assert(\is_string($state));
-
-        if ($state === '') {
-            return;
-        }
-
         try {
+            $this->sspLogin(
+                $ssp,
+                $this->settings['user']->ssp_attribute,
+                $this->settings['user']->ssp_format,
+            );
+
+            $state = $this->request->getQueryParam('state', '');
+            \assert(\is_string($state));
+
+            if ($state === '') {
+                return;
+            }
+
             $this->sspState($state);
         } catch (\Throwable $exception) {
             throw new HttpInternalServerErrorException(
@@ -160,6 +162,11 @@ final class LoginAction extends AuthDatabaseAction
         }
     }
 
+    /**
+     * @throws InvalidConfigException
+     * @throws InvalidDataException
+     * @throws LoginException
+     */
     private function sspLogin(
         Simple $ssp,
         string $attribute,
